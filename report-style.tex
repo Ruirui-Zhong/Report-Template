@@ -1,0 +1,194 @@
+% 通用报告模板样式配置。
+% 封面、标题、正文、图表题注、三线表和参考文献格式建议都在本文件中修改。
+
+% 页面布局
+\geometry{
+  a4paper,
+  top=2.54cm,
+  bottom=2.54cm,
+  left=3.17cm,
+  right=3.17cm,
+  headheight=0.49cm,
+  headsep=0.55cm,
+  footskip=1.75cm
+}
+
+% 字体
+\setmainfont{TimesNewRoman.ttf}[
+  Path = fonts/,
+  BoldFont = TimesNewRomanBold.ttf,
+  ItalicFont = TimesNewRomanItalic.ttf,
+  BoldItalicFont = TimesNewRomanBoldItalic.ttf
+]
+\setCJKmainfont{SimSun.ttc}[Path = fonts/, AutoFakeBold = 2.5]
+\setCJKfamilyfont{song}{SimSun.ttc}[Path = fonts/, AutoFakeBold = 2.5]
+\newCJKfontfamily\songtisc{SimSun.ttc}[Path = fonts/, AutoFakeBold = 2.5]
+\IfFileExists{fonts/MicrosoftYaHei.ttf}{%
+  \newCJKfontfamily\reportyahei{MicrosoftYaHei.ttf}[Path = fonts/, AutoFakeBold = 4]
+}{%
+  \IfFontExistsTF{Microsoft YaHei}{%
+    \newCJKfontfamily\reportyahei{Microsoft YaHei}[AutoFakeBold = 4]
+  }{%
+    \newCJKfontfamily\reportyahei{SimSun.ttc}[Path = fonts/, AutoFakeBold = 2.5]
+  }%
+}
+
+% 正文格式
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0pt}
+\linespread{1.5}
+\AtBeginDocument{\flushbottom}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\setlist{nosep,leftmargin=2em}
+
+% 参考文献与超链接
+\RequirePackage[backend=biber,style=numeric,sorting=none,giveninits=false]{biblatex}
+\RequirePackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  bookmarksopen=true,
+  bookmarksnumbered=true
+}
+
+% 一级、二级、三级标题格式
+\ctexset{
+  chapter = {
+    name = {},
+    number = \arabic{chapter},
+    format = \songti\bfseries\zihao{3}\selectfont\interlinepenalty 10000,
+    aftername = \space,
+    beforeskip = 0pt,
+    afterskip = 0.5\baselineskip,
+    fixskip = true
+  },
+  section = {
+    format = \songti\bfseries\zihao{4}\selectfont\interlinepenalty 10000,
+    aftername = \space,
+    beforeskip = 0pt,
+    afterskip = 0pt
+  },
+  subsection = {
+    format = \songti\bfseries\zihao{-4}\selectfont\interlinepenalty 10000,
+    aftername = \space,
+    beforeskip = 0pt,
+    afterskip = 0pt
+  }
+}
+\pretocmd{\chapter}{\Needspace{4\baselineskip}}{}{}
+\pretocmd{\section}{\Needspace{3\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{3\baselineskip}}{}{}
+
+% 目录格式
+\titlecontents{chapter}[0em]{\vspace{0.4em}\heiti}
+  {\thecontentslabel\space}{}{\titlerule*[0.25pc]{.}\contentspage}
+\titlecontents{section}[2em]{}
+  {\thecontentslabel\space}{}{\titlerule*[0.25pc]{.}\contentspage}
+\titlecontents{subsection}[4.8em]{}
+  {\thecontentslabel\space}{}{\titlerule*[0.25pc]{.}\contentspage}
+
+% 图片标题、表格标题格式
+\captionsetup{
+  font={small},
+  labelfont=normalfont,
+  labelsep=space,
+  justification=centering
+}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\DeclareCaptionLabelFormat{reportfig}{图~#2}
+\DeclareCaptionLabelFormat{reporttab}{表~#2}
+\captionsetup[figure]{labelformat=reportfig}
+\captionsetup[table]{labelformat=reporttab,position=top}
+
+% 表格格式：统一使用三线表，最上、最下为粗线
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\heavyrulewidth}{1.2pt}
+\setlength{\lightrulewidth}{0.5pt}
+\setlength{\cmidrulewidth}{0.5pt}
+\newcommand{\reporttoprule}{\toprule}
+\newcommand{\reportmidrule}{\midrule}
+\newcommand{\reportbottomrule}{\bottomrule}
+\setlength{\LTcapwidth}{\textwidth}
+\AtBeginEnvironment{longtable}{\small\sloppy\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}}
+
+% 页眉页脚
+\pagestyle{fancy}
+\setlength{\headheight}{14pt}
+\fancyhf{}
+\fancyhead[C]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% 封面格式
+\makeatletter
+\renewcommand{\makereportcover}{%
+  \pagenumbering{Roman}%
+  \setcounter{page}{1}%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \setstretch{1.5}
+    \vspace*{-0.35cm}
+    {\songti\zihao{5}
+    \noindent\begin{tabularx}{\textwidth}{@{}l@{\ }l>{\raggedright\arraybackslash}Xr@{\quad}l@{}}
+      课题编号： & \nr@topicno & & 公开范围： & \nr@disclosure
+    \end{tabularx}
+    \par}
+    \vspace*{5.55cm}
+    \begin{center}
+      \begin{minipage}{\textwidth}
+        \centering
+        {\reportyahei\bfseries\fontsize{18pt}{27pt}\selectfont\nr@title\par}
+        \vspace{0pt}
+        {\reportyahei\bfseries\fontsize{18pt}{27pt}\selectfont\nr@type\par}
+      \end{minipage}
+    \end{center}
+    \vspace*{4cm}
+    \begin{center}
+    {\songti\zihao{3}\setstretch{1.5}\selectfont
+    \setlength{\tabcolsep}{0pt}
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.65\ccwd}@{}p{0.02\textwidth}@{}p{0.38\textwidth}@{}p{0.38\textwidth}@{}}
+      \makebox[4.15\ccwd][s]{所属课题}：&
+      \multicolumn{3}{>{\centering\arraybackslash}p{0.78\textwidth}}{\reportcoverunderline{\nr@topic}}\\[0.38\baselineskip]
+      \makebox[4.15\ccwd][s]{所属项目}：&
+      \multicolumn{3}{>{\centering\arraybackslash}p{0.78\textwidth}}{\reportcoverunderline{\nr@project}}\\[0.38\baselineskip]
+      \makebox[4.15\ccwd][s]{支持渠道}：&
+      \multicolumn{3}{>{\centering\arraybackslash}p{0.78\textwidth}}{\reportcoverunderline{\nr@funding}}\\[0.38\baselineskip]
+      \makebox[4.15\ccwd][s]{编制单位}：&
+      \multicolumn{3}{>{\centering\arraybackslash}p{0.78\textwidth}}{\reportcoverunderline{\nr@unit}}\\[0.38\baselineskip]
+      \makebox[4.15\ccwd][s]{编制时间}：&
+      \multicolumn{3}{>{\centering\arraybackslash}p{0.78\textwidth}}{\reportcoverunderline{\nr@date}}\\
+    \end{tabular}
+    \par}
+    \end{center}
+    \vspace*{0.55cm}
+  \end{titlepage}
+  \setcounter{page}{2}%
+}
+\makeatother
+
+% 参考文献格式：正文引用采用上标数字。
+\let\cite\supercite
+\DeclareBibliographyDriver{misc}{\printfield{note}\finentry}
+\DeclareFieldFormat{labelnumberwidth}{[#1]}
+\setlength{\biblabelsep}{0.5em}
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{\printfield{labelnumber}}}
+     {\setlength{\labelwidth}{2.6em}%
+      \setlength{\leftmargin}{2.6em}%
+      \setlength{\labelsep}{0.5em}%
+      \setlength{\itemsep}{0pt}%
+      \setlength{\parsep}{0pt}%
+      \renewcommand*{\makelabel}[1]{##1\hss}}}
+  {\endlist}
+  {\item}
